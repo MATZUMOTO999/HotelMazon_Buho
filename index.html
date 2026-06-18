@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Mason - Est. 1895</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <h1>HOTEL MASON</h1>
+            <span>EST. 1895</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#ofertas">OFERTAS</a></li>
+                <li><a href="#reservar">RESERVAR CUARTO</a></li>
+                <li><a href="#spa">SPA</a></li>
+                <li><a href="#login" class="btn-login">INICIAR SESIÓN</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO / PÁGINA PRINCIPAL -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>UN HOTEL DE 5 ESTRELLAS</h2>
+            <div class="stars">★★★★★</div>
+            <p>DONDE DISFRUTAS TUS DESCANSOS CON TU FAMILIA</p>
+        </div>
+    </section>
+
+   <!-- BÚSQUEDA -->
+<section class="search-bar">
+    <span>SPA | HOTEL</span>
+    <div class="search-input">
+        <input type="text" placeholder="Buscar...">
+        <button class="search-btn">
+            <!-- OPCIÓN 1: Lupa Tradicional -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+        </button>
+    </div>
+</section>
+
+
+
+    <!-- OFERTAS SEMANALES -->
+    <section id="ofertas" class="section-ofertas">
+        <h2 class="section-title">OFERTAS SEMANALES</h2>
+        <div class="ofertas-grid">
+            <div class="habitacion-card">
+                <div class="habitacion-img" style="background-image: url('imagenes/2.jpg.jpg');">
+                    <span class="precio">$90.00</span>
+                </div>
+            </div>
+            <div class="habitacion-card">
+                <div class="habitacion-img" style="background-image: url('imagenes/3.jpg.jpg');">
+                    <span class="precio">$30.00</span>
+                </div>
+            </div>
+            <div class="habitacion-card">
+                <div class="habitacion-img" style="background-image: url('imagenes/4.jpg.jpg');">
+                    <span class="precio">$120.00</span>
+                </div>
+            </div>
+            <div class="habitacion-card">
+                <div class="habitacion-img" style="background-image: url('imagenes/5.jpg.jpg');">
+                    <span class="precio">$99.00</span>
+                </div>
+            </div>
+            <div class="habitacion-card">
+                <div class="habitacion-img" style="background-image: url('imagenes/6.jpg.jpg');">
+                    <span class="precio">$90.00</span>
+                </div>
+            </div>
+            <div class="habitacion-card">
+                <div class="habitacion-img" style="background-image: url('imagenes/7.jpg.jpg');">
+                    <span class="precio">$80.00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESERVAR CUARTO -->
+    <section id="reservar" class="section-reservar">
+        <h2 class="section-title">RESERVA TU HABITACIÓN</h2>
+        <div class="reservar-grid">
+            <div class="habitacion-card" onclick="irAPago(80)">
+                <div class="habitacion-img" style="background-image: url('imagenes/8.jpg.jpg');">
+                    <span class="precio">$80.00</span>
+                </div>
+            </div>
+            <div class="habitacion-card" onclick="irAPago(30)">
+                <div class="habitacion-img" style="background-image: url('imagenes/9.jpg.jpg');">
+                    <span class="precio">$30.00</span>
+                </div>
+            </div>
+            <div class="habitacion-card" onclick="irAPago(60)">
+                <div class="habitacion-img" style="background-image: url('imagenes/10.jpg.jpg');">
+                    <span class="precio">$60.00</span>
+                </div>
+            </div>
+            <div class="habitacion-card" onclick="irAPago(70)">
+                <div class="habitacion-img" style="background-image: url('imagenes/11.jpg.jpg');">
+                    <span class="precio">$70.00</span>
+                </div>
+            </div>
+            <div class="habitacion-card" onclick="irAPago(100)">
+                <div class="habitacion-img" style="background-image: url('imagenes/12.jpg.jpg');">
+                    <span class="precio">$100.00</span>
+                </div>
+            </div>
+            <div class="habitacion-card" onclick="irAPago(80)">
+                <div class="habitacion-img" style="background-image: url('imagenes/13.jpg.jpg');">
+                    <span class="precio">$80.00</span>
+                </div>
+            </div>
+            <div class="habitacion-card" onclick="irAPago(96)">
+                <div class="habitacion-img" style="background-image: url('imagenes/14.jpg.jpg');">
+                    <span class="precio">$96.00</span>
+                </div>
+            </div>
+            <div class="habitacion-card" onclick="irAPago(80)">
+                <div class="habitacion-img" style="background-image: url('imagenes/15.jpg.jpg');">
+                    <span class="precio">$80.00</span>
+                </div>
+            </div>
+        </div>
+        <div class="social-section">
+            <p class="reserva-text">RESERVA TU HABITACIÓN<br>Y PASA LA EXPERIENCIA<br>ÚNICA EN TU VIDA</p>
+            <div class="social-info">
+                <p class="buscanos">Buscanos también</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/share/1WZU3aNcn4/" class="social-icon fb"><img src="imagenes/facebook.jpg.png" alt="1" width="50" height="50"></a>
+                    <a href="#" class="social-icon ig"><img src="imagenes/instagram.jpg.png" alt="1" width="50" height="50"></a>
+                    <a href="https://x.com/Matzumoto_67" class="social-icon tw"><img src="imagenes/twiter.jpg.png" alt="1" width="40" height="40"></a>
+                    <a href="https://www.tiktok.com/@raul_tsukikage?" class="social-icon tk"><img src="imagenes/tik tok.jpg.png" alt="3" width="75" height="75"></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPA -->
+    <section id="spa" class="section-spa">
+        <div class="spa-logo">
+            <div class="spa-emblem">
+                <span>SPA</span>
+            </div>
+        </div>
+        <div class="spa-grid">
+            <div class="spa-card">
+                <div class="spa-img" style="background-image: url('imagenes/spa.jpg.jpg');">
+                    <span class="precio-spa">$150.00</span>
+                </div>
+            </div>
+            <div class="spa-card">
+                <div class="spa-img" style="background-image: url('imagenes/spa2.jpg');">
+                    <span class="precio-spa">$110.00</span>
+                </div>
+            </div>
+        </div>
+        <p class="spa-text">PASA BUENOS MOMENTOS DE RELAJACIÓN<br>CON LA FAMILIA O EN PAREJA</p>
+    </section>
+
+  <!-- CREAR CONSULTA -->
+<section id="consulta" class="section-consulta">
+    <h2 class="consulta-title">CREAR CONSULTA</h2>
+    
+    <div class="consulta-card">
+        <!-- ADULTOS Y NIÑOS -->
+        <div class="consulta-grid-top">
+            <div class="consulta-item">
+                <label class="consulta-label">2 ADULTOS</label>
+                <select class="consulta-select" id="selectAdultos">
+                    <option value="1">1 Adulto</option>
+                    <option value="2" selected>2 Adultos</option>
+                    <option value="3">3 o Más Adultos</option>
+                </select>
+            </div>
+            <div class="consulta-item">
+                <label class="consulta-label">1 NIÑO</label>
+                <select class="consulta-select" id="selectNinos">
+                    <option value="0">Sin Niños</option>
+                    <option value="1" selected>1 Niño</option>
+                    <option value="2">2 Niños o Más</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- DÍA Y MES -->
+        <div class="consulta-fecha-group">
+            <div class="fecha-selector">
+                <label class="fecha-label">DÍA</label>
+                <select class="fecha-select" id="selectDia">
+                    <option value="">Seleccionar</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                </select>
+            </div>
+            <div class="fecha-selector">
+                <label class="fecha-label">MES</label>
+                <select class="fecha-select" id="selectMes">
+                    <option value="0">Enero</option>
+                    <option value="1">Febrero</option>
+                    <option value="2">Marzo</option>
+                    <option value="3">Abril</option>
+                    <option value="4">Mayo</option>
+                    <option value="5">Junio</option>
+                    <option value="6">Julio</option>
+                    <option value="7">Agosto</option>
+                    <option value="8">Septiembre</option>
+                    <option value="9">Octubre</option>
+                    <option value="10">Noviembre</option>
+                    <option value="11">Diciembre</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- SERVICIO SPA -->
+        <div class="spa-selector-section">
+            <label class="codigo-label">SERVICIO SPA</label>
+            <select class="consulta-select" id="selectSpa">
+                <option value="Sin Spa">Sin Spa</option>
+                <option value="Spa Básico - $50">Spa Básico - $50</option>
+                <option value="Spa Premium - $100">Spa Premium - $100</option>
+                <option value="Spa Familiar - $150">Spa Familiar - $150</option>
+            </select>
+        </div>
+
+        <!-- CALENDARIO -->
+        <div class="calendario-container">
+            <div class="calendario-header">
+                <button type="button" onclick="cambiarMes(-1)" class="cal-nav-btn">
+                    <span class="cal-arrow">◀</span>
+                </button>
+                <h3 class="calendario-mes-anio" id="mesAnioActual">Julio 2026</h3>
+                <button type="button" onclick="cambiarMes(1)" class="cal-nav-btn">
+                    <span class="cal-arrow">▶</span>
+                </button>
+            </div>
+            
+            <div class="calendario-semanas">
+                <span class="dia-semana">Dom</span>
+                <span class="dia-semana">Lun</span>
+                <span class="dia-semana">Mar</span>
+                <span class="dia-semana">Mié</span>
+                <span class="dia-semana">Jue</span>
+                <span class="dia-semana">Vie</span>
+                <span class="dia-semana">Sáb</span>
+            </div>
+            
+            <div class="calendario-dias" id="calendarioDias"></div>
+        </div>
+
+        <!-- CÓDIGO PROMOCIONAL -->
+        <div class="codigo-section">
+            <label class="codigo-label">AÑADIR CÓDIGO</label>
+            <input type="text" class="codigo-input" id="codigo" placeholder="Ingrese código">
+        </div>
+
+        <!-- BOTONES -->
+        <div class="consulta-botones">
+            <button type="button" class="btn-anadir" onclick="añadirConsulta()">AÑADIR</button>
+            <button type="button" class="btn-cancelar-consulta" onclick="limpiarConsulta()">CANCELAR</button>
+        </div>
+    </div>
+</section>
+
+<!-- JAVASCRIPT DEL CALENDARIO - CORRECTAMENTE ESTRUCTURADO -->
+<script>
+// Variables globales
+var mesActual = new Date().getMonth();
+var anioActual = new Date().getFullYear();
+var diaSeleccionado = null;
+
+var nombresMeses = [
+    'Enero', 'Febrero', 'Marzo', 'Abril',
+    'Mayo', 'Junio', 'Julio', 'Agosto',
+    'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+];
+
+// Generar calendario
+function generarCalendario() {
+    var calendarioDias = document.getElementById('calendarioDias');
+    var mesAnioTexto = document.getElementById('mesAnioActual');
+    var selectMes = document.getElementById('selectMes');
+    var selectDia = document.getElementById('selectDia');
+    
+    if (!calendarioDias || !mesAnioTexto) return;
+    
+    mesAnioTexto.textContent = nombresMeses[mesActual] + ' ' + anioActual;
+    if (selectMes) selectMes.value = mesActual;
+    
+    var primerDia = new Date(anioActual, mesActual, 1).getDay();
+    var totalDias = new Date(anioActual, mesActual + 1, 0).getDate();
+    var hoy = new Date();
+    
+    var html = '';
+    for (var i = 0; i < primerDia; i++) {
+        html += '<div class="dia-cal vacio"></div>';
+    }
+    
+    for (var dia = 1; dia <= totalDias; dia++) {
+        var clase = 'dia-cal';
+        var fechaDia = new Date(anioActual, mesActual, dia);
+        var hoySinHora = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+        
+        if (dia === hoy.getDate() && mesActual === hoy.getMonth() && anioActual === hoy.getFullYear()) {
+            clase += ' hoy';
+        }
+        if (dia === diaSeleccionado) {
+            clase += ' seleccionado';
+        }
+        if (fechaDia < hoySinHora) {
+            clase += ' pasado';
+        }
+        
+        html += '<div class="' + clase + '" onclick="seleccionarDia(' + dia + ')">' + dia + '</div>';
+    }
+    
+    calendarioDias.innerHTML = html;
+}
+
+function cambiarMes(direccion) {
+    mesActual += direccion;
+    if (mesActual > 11) {
+        mesActual = 0;
+        anioActual++;
+    } else if (mesActual < 0) {
+        mesActual = 11;
+        anioActual--;
+    }
+    diaSeleccionado = null;
+    var selectDia = document.getElementById('selectDia');
+    if (selectDia) selectDia.value = '';
+    generarCalendario();
+}
+
+function seleccionarDia(dia) {
+    var fechaDia = new Date(anioActual, mesActual, dia);
+    var hoy = new Date();
+    var hoySinHora = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+    
+    if (fechaDia < hoySinHora) {
+        alert('No se pueden seleccionar fechas pasadas');
+        return;
+    }
+    
+    diaSeleccionado = dia;
+    var selectDia = document.getElementById('selectDia');
+    if (selectDia) {
+        selectDia.value = dia;
+    }
+    generarCalendario();
+}
+
+document.getElementById('selectMes').addEventListener('change', function() {
+    mesActual = parseInt(this.value);
+    diaSeleccionado = null;
+    var selectDia = document.getElementById('selectDia');
+    if (selectDia) selectDia.value = '';
+    generarCalendario();
+});
+
+document.getElementById('selectDia').addEventListener('change', function() {
+    diaSeleccionado = this.value ? parseInt(this.value) : null;
+    generarCalendario();
+});
+
+// FUNCIÓN AÑADIR CONSULTA - CORREGIDA
+function añadirConsulta() {
+    if (!diaSeleccionado) {
+        alert('Seleccione un día en el calendario');
+        return;
+    }
+    
+    var adultos = document.getElementById('selectAdultos').value;
+    var ninos = document.getElementById('selectNinos').value;
+    var codigo = document.getElementById('codigoPromo').value || 'Ninguno';
+    var spaSeleccionado = document.getElementById('selectSpa').value;
+    
+    var precioBase = adultos * 80;
+    var precioNinos = ninos * 40;
+    var precioSpa = 0;
+    
+    if (spaSeleccionado === 'Spa Básico - $50') {
+        precioSpa = 50;
+    } else if (spaSeleccionado === 'Spa Premium - $100') {
+        precioSpa = 100;
+    } else if (spaSeleccionado === 'Spa Familiar - $150') {
+        precioSpa = 150;
+    }
+    
+    var subtotal = precioBase + precioNinos + precioSpa;
+    var impuestos = Math.round(subtotal * 0.11);
+    var total = subtotal + impuestos;
+    
+    var consultaData = {
+        adultos: adultos,
+        ninos: ninos,
+        fecha: diaSeleccionado + ' de ' + nombresMeses[mesActual] + ' ' + anioActual,
+        dia: diaSeleccionado,
+        mes: nombresMeses[mesActual],
+        anio: anioActual,
+        spa: spaSeleccionado,
+        codigo: codigo,
+        precioBase: precioBase,
+        precioNinos: precioNinos,
+        precioSpa: precioSpa,
+        subtotal: subtotal,
+        impuestos: impuestos,
+        total: total
+    };
+    
+    localStorage.setItem('consultaHotelMason', JSON.stringify(consultaData));
+    
+    alert(' Consulta guardada!\n\n Fecha: ' + consultaData.fecha + '\n ' + adultos + ' Adultos\n ' + ninos + ' Niño(s)\n Spa: ' + spaSeleccionado + '\n Total: $' + total);
+    
+    var ofertasSection = document.getElementById('ofertas');
+    if (ofertasSection) {
+        ofertasSection.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+function limpiarConsulta() {
+    mesActual = new Date().getMonth();
+    anioActual = new Date().getFullYear();
+    diaSeleccionado = null;
+    
+    var selectMes = document.getElementById('selectMes');
+    var selectDia = document.getElementById('selectDia');
+    var codigoInput = document.getElementById('codigoPromo');
+    var selectSpa = document.getElementById('selectSpa');
+    
+    if (selectMes) selectMes.value = mesActual;
+    if (selectDia) selectDia.value = '';
+    if (codigoInput) codigoInput.value = '';
+    if (selectSpa) selectSpa.value = 'Sin Spa';
+    
+    generarCalendario();
+}
+
+// Inicializar
+generarCalendario();
+</script>
+
+<!-- LOGIN MODAL -->
+<div id="login" class="modal">
+    <div class="modal-content">
+        <div class="login-bg">
+            <h1 class="login-title">Iniciar Sesión</h1>
+            <form class="login-form" onsubmit="iniciarSesion(); return false;">
+                <input type="email" id="loginEmail" placeholder="correo electronico" required>
+                <div class="password-group">
+                    <input type="password" id="loginPassword" placeholder="contraseña" required>
+                    <button type="button" class="eye-btn" onclick="togglePassword()">👁</button>
+                </div>
+                <div class="login-buttons">
+                    <button type="submit" class="btn-login btn-aceptar">Aceptar</button>
+                    <button type="button" class="btn-login btn-cancelar" onclick="cerrarModal()">cancelar</button>
+                </div>
+            </form>
+            <p class="register-link">NO ERES MIEMBRO <a href="registro.html">Regístrate</a></p>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

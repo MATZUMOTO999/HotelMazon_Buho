@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Hotel Mason</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="registro-overlay">
+        <div class="registro-container">
+            <h2 class="registro-title">Crear Cuenta</h2>
+            
+            <form class="registro-form">
+                <div class="form-row">
+                    <input type="text" placeholder="Nombres" required>
+                </div>
+                
+                <div class="form-row">
+                    <input type="text" placeholder="Apellidos" required>
+                </div>
+                
+                <div class="form-row">
+                    <select required>
+                        <option value="">Tipo de Documento</option>
+                        <option value="dni">DNI</option>
+                        <option value="pasaporte">Pasaporte</option>
+                        <option value="cedula">Cédula</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <input type="text" placeholder="Número de Documento" required>
+                </div>
+                
+                <div class="form-row">
+                    <input type="tel" placeholder="Número de Celular" required>
+                </div>
+                
+                <div class="form-row">
+                    <input type="email" placeholder="Correo Electrónico" required>
+                </div>
+                
+                <div class="form-row">
+                    <input type="password" placeholder="Crear Contraseña" required>
+                </div>
+                
+                <div class="form-row">
+                    <input type="password" placeholder="Repetir la Contraseña" required>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit" class="btn-aceptar">Aceptar</button>
+                    <button type="button" class="btn-cancelar" onclick="window.location.href='index.html'">Cancelar</button>
+                </div>
+                
+                <p class="login-link">¿YA TIENES CUENTA? <a href="login.html">Inicia Sesión</a></p>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

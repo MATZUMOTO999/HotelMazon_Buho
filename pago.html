@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pago - Hotel Mason</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+
+        body {
+            font-family: 'Segoe UI', 'Georgia', sans-serif;
+            background: #0a0e2a;
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        /* ===== HEADER ===== */
+        .pago-header {
+            position: relative;
+            height: 300px;
+            background: url('imagenes/pago.jpg.jpg ') center/cover no-repeat;
+            overflow: hidden;
+        }
+        
+
+        .pago-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(10,14,42,0.9) 0%, rgba(10,14,42,0.7) 50%, rgba(10,14,42,0.9) 100%);
+            
+        }
+
+        .header-top {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+
+        .header-logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #d4af37;
+            letter-spacing: 3px;
+        }
+
+        .header-nav button {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 2px;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+
+        .header-nav button:hover {
+            color: #d4af37;
+        }
+
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        .pago-main {
+            padding: 40px;
+            min-height: 500px;
+        }
+
+        .pago-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* ===== RESUMEN DEL PAGO (IZQUIERDA) ===== */
+        .resumen-pago {
+            background: linear-gradient(145deg, #1a1a5a, #0f0f3a);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .resumen-title {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 25px 25px 15px;
+            letter-spacing: 2px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .resumen-details {
+            padding: 20px 25px;
+        }
+
+        .resumen-details h4 {
+            color: #d4af37;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .resumen-fila {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .resumen-concepto {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .resumen-valor {
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .resumen-divider {
+            border: none;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+            margin: 15px 0;
+        }
+
+        .precio-item .resumen-concepto {
+            color: #d4af37;
+        }
+
+        .precio-item .resumen-valor {
+            color: #d4af37;
+            font-size: 16px;
+        }
+
+        .resumen-total {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .resumen-total-label {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .resumen-total-value {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* ===== FORMA DE PAGO (DERECHA) ===== */
+        .forma-pago-title {
+            color: #ffffff;
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .tarjeta-form {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .tarjeta-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .tarjeta-header-title {
+            color: #d4af37;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .tarjeta-logos {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .visa-text {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a1f71;
+            font-style: italic;
+        }
+
+        .mastercard-circles {
+            display: flex;
+            margin-left: 5px;
+        }
+
+        .mc-circle-red {
+            width: 20px;
+            height: 20px;
+            background: #eb001b;
+            border-radius: 50%;
+        }
+
+        .mc-circle-orange {
+            width: 20px;
+            height: 20px;
+            background: #f79e1b;
+            border-radius: 50%;
+            margin-left: -8px;
+            opacity: 0.9;
+        }
+
+        .tarjeta-input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #333;
+            transition: all 0.3s;
+        }
+
+        .tarjeta-input::placeholder {
+            color: #999;
+        }
+
+        .tarjeta-input:focus {
+            outline: none;
+            border-color: #b8941f;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+        }
+
+        .tarjeta-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .tarjeta-row .tarjeta-input {
+            margin-bottom: 0;
+        }
+
+        .metodos-pago {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .metodo-btn {
+            flex: 1;
+            padding: 12px 20px;
+            background: #ffffff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            font-weight: bold;
+        }
+
+        .metodo-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .metodo-paypal { color: #003087; }
+        .metodo-google { color: #333; }
+
+        .btn-pagar {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #d4af37, #f4cf57);
+            border: none;
+            border-radius: 8px;
+            color: #0a0e2a;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 2px;
+        }
+
+        .btn-pagar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ===== FOOTER ===== */
+        .pago-footer {
+            padding: 25px 40px;
+            text-align: center;
+            border-top: 3px solid #d4af37;
+        }
+
+        .footer-hotel-name {
+            color: #d4af37;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .footer-privacidad {
+            color: #ccc;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .pago-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .pago-main { padding: 20px; }
+            .header-top { padding: 15px 20px; }
+            .pago-header { height: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <div class="pago-header">
+        <div class="header-top">
+            <span class="header-logo">HOTEL MASON</span>
+            <div class="header-nav">
+                <button onclick="window.location.href='index.html'">SERVICIO</button>
+                <button onclick="window.location.href='index.html'">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CONTENIDO ===== -->
+    <div class="pago-main">
+        <div class="pago-grid">
+
+            <!-- RESUMEN DINÁMICO -->
+            <div class="resumen-pago">
+                <div class="resumen-title">RESUMEN DE LA CONSULTA</div>
+                <div class="resumen-details">
+                    <h4>Detalles de la Reserva</h4>
+                    
+                    <!-- FECHA -->
+                    <div class="resumen-fila">
+                        <span class="resumen-concepto"> Fecha:</span>
+                        <span class="resumen-valor" id="resumenFecha">--</span>
+                    </div>
+                    
+                    <!-- ADULTOS -->
+                    <div class="resumen-fila">
+                        <span class="resumen-concepto"> Adultos:</span>
+                        <span class="resumen-valor" id="resumenAdultos">--</span>
+                    </div>
+                    
+                    <!-- NIÑOS -->
+                    <div class="resumen-fila">
+                        <span class="resumen-concepto"> Niños:</span>
+                        <span class="resumen-valor" id="resumenNinos">--</span>
+                    </div>
+                    
+                    <!-- SPA -->
+                    <div class="resumen-fila">
+                        <span class="resumen-concepto"> Servicio Spa:</span>
+                        <span class="resumen-valor" id="resumenSpa">--</span>
+                    </div>
+                    
+                    <!-- CÓDIGO -->
+                    <div class="resumen-fila">
+                        <span class="resumen-concepto"> Código:</span>
+                        <span class="resumen-valor" id="resumenCodigo">--</span>
+                    </div>
+                    
+                    <hr class="resumen-divider">
+                    
+                    <!-- PRECIOS -->
+                    <div class="resumen-fila precio-item">
+                        <span class="resumen-concepto">Alojamiento:</span>
+                        <span class="resumen-valor" id="resumenAlojamiento">$0.00</span>
+                    </div>
+                    
+                    <div class="resumen-fila precio-item">
+                        <span class="resumen-concepto">Servicio Spa:</span>
+                        <span class="resumen-valor" id="resumenPrecioSpa">$0.00</span>
+                    </div>
+                    
+                    <div class="resumen-fila precio-item">
+                        <span class="resumen-concepto">Subtotal:</span>
+                        <span class="resumen-valor" id="resumenSubtotal">$0.00</span>
+                    </div>
+                    
+                    <div class="resumen-fila precio-item">
+                        <span class="resumen-concepto">Impuestos y Tazas (11%):</span>
+                        <span class="resumen-valor" id="resumenImpuestos">$0.00</span>
+                    </div>
+                </div>
+                
+                <!-- TOTAL -->
+                <div class="resumen-total">
+                    <span class="resumen-total-label">Total a Pagar:</span>
+                    <span class="resumen-total-value" id="resumenTotal">$0.00</span>
+                </div>
+            </div>
+
+            <!-- FORMA DE PAGO -->
+            <div class="forma-pago">
+                <h2 class="forma-pago-title">Forma de Pago</h2>
+                
+                <div class="tarjeta-form">
+                    <div class="tarjeta-header">
+                        <span class="tarjeta-header-title">Tarjeta de crédito</span>
+                        <div class="tarjeta-logos">
+                            <span class="visa-text">VISA</span>
+                            <div class="mastercard-circles">
+                                <div class="mc-circle-red"></div>
+                                <div class="mc-circle-orange"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <input type="text" class="tarjeta-input" placeholder="Número de Tarjeta" maxlength="19">
+                    
+                    <div class="tarjeta-row">
+                        <input type="text" class="tarjeta-input" placeholder="MM/YY" maxlength="5">
+                        <input type="text" class="tarjeta-input" placeholder="CVC" maxlength="4">
+                    </div>
+                    
+                    <input type="text" class="tarjeta-input" placeholder="Nombre de la Tarjeta">
+                </div>
+
+                <div class="metodos-pago">
+                    <button class="metodo-btn metodo-paypal" onclick="alert('Método: PayPal')">P PayPal</button>
+                    <button class="metodo-btn metodo-google" onclick="alert('Método: Google Pay')">G Google Pay</button>
+                </div>
+
+                <button class="btn-pagar" onclick="procesarPago()">PAGAR AHORA</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="pago-footer">
+        <p class="footer-hotel-name">HOTEL MASON</p>
+        <p class="footer-privacidad">
+            Privacidad: Sus datos personales están protegidos de acuerdo con nuestra Política de Privacidad y serán utilizados únicamente para la gestión de su reserva y seguridad en la transacción.
+        </p>
+    </div>
+
+    <!-- ===== JAVASCRIPT DINÁMICO ===== -->
+    <script>
+        // Cargar datos de la consulta al abrir la página
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarResumen();
+        });
+
+        function cargarResumen() {
+            // Leer datos guardados en localStorage
+            var datosGuardados = localStorage.getItem('consultaHotelMason');
+            
+            if (!datosGuardados) {
+                // Si no hay datos, mostrar mensaje
+                document.getElementById('resumenFecha').textContent = 'No hay consulta guardada';
+                document.getElementById('resumenAdultos').textContent = '--';
+                document.getElementById('resumenNinos').textContent = '--';
+                document.getElementById('resumenSpa').textContent = '--';
+                document.getElementById('resumenCodigo').textContent = '--';
+                document.getElementById('resumenAlojamiento').textContent = '$0.00';
+                document.getElementById('resumenPrecioSpa').textContent = '$0.00';
+                document.getElementById('resumenSubtotal').textContent = '$0.00';
+                document.getElementById('resumenImpuestos').textContent = '$0.00';
+                document.getElementById('resumenTotal').textContent = '$0.00';
+                return;
+            }
+            
+            // Parsear datos
+            var datos = JSON.parse(datosGuardados);
+            
+            // Llenar cada campo del resumen
+            document.getElementById('resumenFecha').textContent = datos.fecha || '--';
+            document.getElementById('resumenAdultos').textContent = datos.adultos + ' Adulto(s)';
+            document.getElementById('resumenNinos').textContent = datos.ninos + ' Niño(s)';
+            document.getElementById('resumenSpa').textContent = datos.spa || 'Sin Spa';
+            document.getElementById('resumenCodigo').textContent = datos.codigo || 'Ninguno';
+            
+            // Precios
+            document.getElementById('resumenAlojamiento').textContent = '$' + datos.precioBase.toFixed(2);
+            document.getElementById('resumenPrecioSpa').textContent = '$' + datos.precioSpa.toFixed(2);
+            document.getElementById('resumenSubtotal').textContent = '$' + datos.subtotal.toFixed(2);
+            document.getElementById('resumenImpuestos').textContent = '$' + datos.impuestos.toFixed(2);
+            document.getElementById('resumenTotal').textContent = '$' + datos.total.toFixed(2);
+        }
+
+        function procesarPago() {
+            var numeroTarjeta = document.querySelector('.tarjeta-input').value;
+            
+            if (!numeroTarjeta) {
+                alert(' Por favor ingrese los datos de la tarjeta');
+                return;
+            }
+            
+            alert(' ¡Pago procesado exitosamente!\n\nGracias por elegir Hotel Mason');
+            
+            // Limpiar datos
+            localStorage.removeItem('consultaHotelMason');
+            
+            // Redirigir al inicio
+            window.location.href = 'index.html';
+        }
+    </script>
+
+</body>
+</html>
